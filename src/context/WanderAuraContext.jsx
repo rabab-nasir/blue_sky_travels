@@ -34,7 +34,7 @@ const defaultDestinations = [
     country: 'India',
     region: 'Domestic',
     description: 'Shikara rides on Dal Lake, snow-capped mountain vistas of Gulmarg, and lush green meadows of Pahalgam.',
-    image: 'https://images.unsplash.com/photo-1566837810-b964354c0e3a?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80',
     rating: 4.9,
     startingPrice: 29999,
     vipHighlights: ['Premium houseboat stay on Dal Lake', 'Private Gondola ride in Gulmarg', 'Exclusive saffron valley tour']
@@ -89,7 +89,7 @@ const defaultDestinations = [
     country: 'Thailand',
     region: 'Asia-Pacific',
     description: 'Beautiful beaches of Phuket, vibrant nightlife in Bangkok, stunning islands of Phi Phi.',
-    image: 'https://images.unsplash.com/photo-1528181304800-2f5353a98442?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80',
     rating: 4.6,
     startingPrice: 54999,
     vipHighlights: ['Luxury beachfront resort stay', 'Private longtail island hopping', 'Thai cooking masterclass with master chef']
@@ -169,7 +169,7 @@ const defaultPackages = [
     price: 29999,
     rating: 4.9,
     category: 'Domestic Tours',
-    image: 'https://images.unsplash.com/photo-1566837810-b964354c0e3a?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80',
     tagline: 'Breathtaking valleys, shikara rides, and alpine snows',
     longDescription: 'Escape to the valley of eternal spring. Stay in a luxury wooden houseboat, ride the Gondola in Gulmarg, walk through the saffron fields of Pampore, and explore the beautiful Mughal gardens in Srinagar.',
     inclusions: ['All airport transfers & local transport in private SUV', '1 Night in a Luxury Houseboat, 3 Nights in premium hotels', 'Daily breakfast & dinner', '1-hour private Shikara ride on Dal Lake', 'Gulmarg Gondola tickets (Phase 1)'],
@@ -273,7 +273,7 @@ const defaultBookings = [
     id: 'b2',
     packageId: 'p3',
     packageName: 'Kashmir Paradise Tour',
-    image: 'https://images.unsplash.com/photo-1566837810-b964354c0e3a?auto=format&fit=crop&w=400&q=80',
+    image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=400&q=80',
     date: '2026-04-10',
     travelers: 2,
     totalCost: 59998, // ₹29999 * 2
@@ -361,6 +361,31 @@ export const WanderAuraProvider = ({ children }) => {
   // Current page routing state for our custom router
   const [currentPage, setCurrentPage] = useState('Home');
   const [activePackageId, setActivePackageId] = useState(null); // Used to show detail page for a specific package
+
+  // Migrate/Fix any old broken URLs currently stored in localStorage on mount
+  useEffect(() => {
+    setDestinations(prev => prev.map(d => {
+      if (d.image && d.image.includes('1566837810-b964354c0e3a')) {
+        return { ...d, image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80' };
+      }
+      if (d.image && d.image.includes('1528181304800-2f5353a98442')) {
+        return { ...d, image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80' };
+      }
+      return d;
+    }));
+    setPackages(prev => prev.map(p => {
+      if (p.image && p.image.includes('1566837810-b964354c0e3a')) {
+        return { ...p, image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80' };
+      }
+      return p;
+    }));
+    setBookings(prev => prev.map(b => {
+      if (b.image && b.image.includes('1566837810-b964354c0e3a')) {
+        return { ...b, image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=400&q=80' };
+      }
+      return b;
+    }));
+  }, []);
 
   // Synchronization with LocalStorage to persist changes
   useEffect(() => {

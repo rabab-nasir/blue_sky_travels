@@ -80,7 +80,7 @@ export default function Navbar() {
               pointerEvents: 'none'
             }}></div>
           </div>
-          <span style={{
+          <span className="nav-logo-text" style={{
             fontFamily: 'var(--font-serif)',
             fontSize: '1.5rem',
             fontWeight: '700',
@@ -133,7 +133,7 @@ export default function Navbar() {
         </div>
 
         {/* ACTION ITEMS & PERSONA SELECTOR */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+        <div className="nav-actions-container" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
           {/* Wishlist Icon */}
           <button 
             onClick={() => handleNavClick('Wishlist')}
@@ -290,7 +290,8 @@ export default function Navbar() {
           display: 'flex',
           flexDirection: 'column',
           gap: '1.5rem',
-          boxShadow: 'none'
+          boxShadow: 'none',
+          overflowY: 'auto'
         }}>
           <ul style={{
             display: 'flex',

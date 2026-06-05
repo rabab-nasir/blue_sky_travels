@@ -80,7 +80,7 @@ export default function UserDashboard() {
         </div>
 
         {/* Dynamic counts */}
-        <div style={{ display: 'flex', gap: '2.5rem' }}>
+        <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
           <div>
             <span style={{ fontSize: '0.75rem', color: 'var(--muted)', display: 'block', textTransform: 'uppercase' }}>Active Bookings</span>
             <span style={{ fontSize: '1.75rem', fontFamily: 'var(--font-serif)', color: 'var(--secondary)', fontWeight: '600' }}>
@@ -105,7 +105,7 @@ export default function UserDashboard() {
       {/* 2. MAIN DASHBOARD COLUMNS */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
         gap: '3rem',
         alignItems: 'start'
       }}>
@@ -203,7 +203,7 @@ export default function UserDashboard() {
                 <p style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>No completed tours recorded on this account.</p>
               </div>
             ) : (
-              <div className="glass-card" style={{ overflow: 'hidden', padding: 0, background: 'var(--surface)', borderColor: 'var(--border-light)' }}>
+              <div className="glass-card" style={{ overflow: 'hidden', overflowX: 'auto', padding: 0, background: 'var(--surface)', borderColor: 'var(--border-light)' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem', textAlign: 'left' }}>
                   <thead>
                     <tr style={{ background: 'var(--surface-hover)', borderBottom: '1px solid var(--border-light)' }}>

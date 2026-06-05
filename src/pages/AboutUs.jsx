@@ -47,7 +47,7 @@ export default function AboutUs() {
       {/* Brand Intro Banner */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
         gap: '3rem',
         alignItems: 'center'
       }}>
@@ -72,7 +72,7 @@ export default function AboutUs() {
             alt="BlueSky Holidays Lounge" 
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
-          <div style={{
+          <div className="iata-badge" style={{
             position: 'absolute',
             bottom: '1.5rem',
             left: '1.5rem',

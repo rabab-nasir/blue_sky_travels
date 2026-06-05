@@ -122,7 +122,7 @@ export default function PackageDetails() {
       <section className="section-padding" style={{ padding: '4rem 0' }}>
         <div className="container" style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: '3.5rem',
           alignItems: 'start'
         }}>
@@ -140,7 +140,7 @@ export default function PackageDetails() {
             {/* Inclusions & Exclusions */}
             <div style={{
               display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
               gap: '2rem',
               borderTop: '1px solid var(--border-light)',
               borderBottom: '1px solid var(--border-light)',

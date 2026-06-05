@@ -232,7 +232,7 @@ export default function AdminDashboard() {
       {activeTab === 'packages' && (
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: '3rem',
           alignItems: 'start'
         }}>
@@ -375,7 +375,7 @@ export default function AdminDashboard() {
       {activeTab === 'destinations' && (
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: '3rem',
           alignItems: 'start'
         }}>
@@ -560,15 +560,18 @@ export default function AdminDashboard() {
               justifyContent: 'center',
               alignItems: 'center',
               zIndex: 2000,
-              padding: '1.5rem'
+              padding: '1.5rem',
+              overflowY: 'auto'
             }}>
-              <div className="glass-card" style={{
+              <div className="glass-card modal-card" style={{
                 width: '100%',
                 maxWidth: '500px',
                 background: 'var(--surface)',
                 padding: '2.5rem',
                 border: '1px solid var(--border)',
-                position: 'relative'
+                position: 'relative',
+                maxHeight: '90vh',
+                overflowY: 'auto'
               }}>
                 <button 
                   onClick={() => setReplyInquiryId(null)}

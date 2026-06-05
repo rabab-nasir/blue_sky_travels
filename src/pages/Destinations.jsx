@@ -54,7 +54,7 @@ export default function Destinations() {
         background: 'rgba(11, 15, 25, 0.95)'
       }}>
         {/* Search input */}
-        <div style={{ display: 'flex', alignItems: 'center', position: 'relative', flexGrow: 1, minWidth: '280px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', position: 'relative', flexGrow: 1, minWidth: '200px' }}>
           <Search size={18} style={{ position: 'absolute', left: '1rem', color: 'var(--secondary)' }} />
           <input
             type="text"
@@ -110,7 +110,7 @@ export default function Destinations() {
         ) : (
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
             gap: '2.5rem'
           }}>
             {filteredDestinations.map((dest) => (

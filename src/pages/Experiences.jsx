@@ -33,7 +33,7 @@ export default function Experiences() {
       id: 'exp3',
       name: 'Helicopter City Tour',
       category: 'Premium',
-      image: 'https://images.unsplash.com/photo-1534067783941-51c9c23eccfd?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80',
       description: 'Get an unmatched bird\'s-eye view of architectural marvels and coastal shorelines. Fly in comfort inside modern, VIP-configured aircraft with elite pilots.',
       price: '₹35,000/tour',
       highlights: ['Bose noise-canceling headsets', 'Pre-flight glass of Dom Pérignon', 'Custom aerial flight routing']
@@ -126,7 +126,7 @@ export default function Experiences() {
       {/* Experiences Grid */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
         gap: '2.5rem'
       }}>
         {filteredExperiences.map((exp) => (
@@ -218,15 +218,18 @@ export default function Experiences() {
           justifyContent: 'center',
           alignItems: 'center',
           zIndex: 2000,
-          padding: '1.5rem'
+          padding: '1.5rem',
+          overflowY: 'auto'
         }}>
-          <div className="glass-card" style={{
+          <div className="glass-card modal-card" style={{
             width: '100%',
             maxWidth: '500px',
             background: 'var(--surface)',
             padding: '2.5rem',
             border: '1px solid var(--border)',
-            position: 'relative'
+            position: 'relative',
+            maxHeight: '90vh',
+            overflowY: 'auto'
           }}>
             {/* Close button */}
             <button 

@@ -184,7 +184,7 @@ export default function TripPlanner() {
                   {/* Region Choice */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                     <label style={{ fontSize: '0.8rem', color: 'var(--muted)', textTransform: 'uppercase' }}>Target Region</label>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))', gap: '1rem' }}>
                       {regionOptions.map(r => (
                         <button
                           key={r}
@@ -209,7 +209,7 @@ export default function TripPlanner() {
                   {/* Travel style Choice */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                     <label style={{ fontSize: '0.8rem', color: 'var(--muted)', textTransform: 'uppercase' }}>Travel Style</label>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '1rem' }}>
                       {styleOptions.map(s => (
                         <button
                           key={s}
@@ -253,7 +253,7 @@ export default function TripPlanner() {
                   {/* Accommodation */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                     <label style={{ fontSize: '0.8rem', color: 'var(--muted)', textTransform: 'uppercase' }}>Accommodation Type</label>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '1rem' }}>
                       {accommodationOptions.map(acc => (
                         <button
                           key={acc}
@@ -278,7 +278,7 @@ export default function TripPlanner() {
                   {/* Budget */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                     <label style={{ fontSize: '0.8rem', color: 'var(--muted)', textTransform: 'uppercase' }}>Budget Category</label>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1rem' }}>
                       {budgetOptions.map(b => (
                         <button
                           key={b}
@@ -422,7 +422,7 @@ export default function TripPlanner() {
                     {/* Specifications list */}
                     <div style={{
                       display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 120px), 1fr))',
                       gap: '1rem',
                       background: 'var(--surface-hover)',
                       padding: '1.25rem',

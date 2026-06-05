@@ -375,3 +375,46 @@ button {
   min-height: auto;
   display: block;
 }
+
+/* --- MOBILE RESPONSIVENESS OVERRIDES & ASSISTANCE CLASSES --- */
+
+@media (max-width: 480px) {
+  /* Logo and actions spacing */
+  .nav-logo-text {
+    font-size: 1.15rem !important;
+  }
+  .nav-actions-container {
+    gap: 0.5rem !important;
+  }
+  
+  /* Modal padding */
+  .modal-card {
+    padding: 1.5rem !important;
+  }
+  
+  /* IATA Badge absolute layout reflow */
+  .iata-badge {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 0.75rem !important;
+    bottom: 0.5rem !important;
+    left: 0.5rem !important;
+    right: 0.5rem !important;
+    gap: 0.5rem !important;
+  }
+  
+  .iata-badge div span {
+    font-size: 0.75rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Prevent tables from breaking page layouts */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
